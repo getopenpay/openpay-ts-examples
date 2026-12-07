@@ -37,18 +37,11 @@ These examples use the official [OpenPay TypeScript SDK package](https://www.npm
 
     Refer to this guide to learn how to get your [Secret and Publishable keys](https://docs.getopenpay.com/developer-resources/integrations/api-integration#api-keys) in OpenPay.
 
-   You need to supply your OpenPay **Publishable Key** and **Secret Key**. Edit the example’s configuration (often in code or a `.env` file) to include:
-    
-    ```tsx
-    const config = new Configuration({
-      basePath: 'https://connto.getopenpay.com', // or staging URL
-      apiKey: 'YOUR_PUBLISHABLE_KEY',
-      accessToken: 'YOUR_SECRET_KEY'
-    });
-    const client = new OpenPayClient(config);
-    ```
-    
-    (This follows the official setup pattern in the [hosted checkout docs](https://docs.getopenpay.com/product-fundamentals/receiving-payments/hosted-checkout-form#:~:text=import%20,getopenpay%2Fclient%27%3B%20import%20OpenPayClient%20from%20%27%40getopenpay%2Fclient%2Fclient).) Replace the placeholders with your actual API credentials from the OpenPay dashboard.
+   Supply credentials through environment variables. The invoice examples require `OPENPAY_SECRET_TOKEN` and `OPENPAY_CUSTOMER_ID`; the SDK also accepts `OPENPAY_PUBLISHABLE_TOKEN` when needed. Keep these values out of source control.
+
+    The examples default to `https://connto.openpaystaging.com`. Set `OPENPAY_BASE_URL` to choose a different environment. Use a secret token and customer ID from that environment.
+
+    The invoice examples create products, prices, and invoices in the selected account. The SDK example attempts to charge the selected customer's payment method.
     
 5. **Other settings:**
     - Make sure you have Node.js ≥14 installed.
