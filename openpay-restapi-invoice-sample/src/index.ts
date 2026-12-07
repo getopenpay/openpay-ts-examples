@@ -1,8 +1,16 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://connto.openpaystaging.com';
-const SECRET_KEY = 'st_stg_...'
-const CUSTOMER_ID = 'cus_stg_...'
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Set ${name} before running the example.`);
+  }
+  return value;
+}
+
+const BASE_URL = process.env.OPENPAY_BASE_URL || 'https://connto.openpaystaging.com';
+const SECRET_KEY = requiredEnv('OPENPAY_SECRET_TOKEN');
+const CUSTOMER_ID = requiredEnv('OPENPAY_CUSTOMER_ID');
 const PRICE_ATOM = 1
 const QUANTITY = 10
 
