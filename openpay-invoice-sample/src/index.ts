@@ -1,14 +1,24 @@
 import { Configuration } from '@getopenpay/client';
 import OpenPayClient from '@getopenpay/client/client';
 
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`Set ${name} before running the example.`);
+  }
+  return value;
+}
+
+const secretToken = requiredEnv('OPENPAY_SECRET_TOKEN');
+const customerId = requiredEnv('OPENPAY_CUSTOMER_ID');
+
 const config = new Configuration({
-  basePath: 'https://connto.getopenpay.com',
-  apiKey: 'pt_prod_vq64EnWGXJYe7QnU02Oijg',        // Replace with production token
-  accessToken: 'st_prod_Kgpdqna37a24Q4JqNQSSFw'     // Replace with your secret token
+  basePath: process.env.OPENPAY_BASE_URL || 'https://connto.openpaystaging.com',
+  apiKey: process.env.OPENPAY_PUBLISHABLE_TOKEN,
+  accessToken: secretToken,
 });
 
 const client = new OpenPayClient(config);
-const customerId = 'cus_prod_HYQfbgPeDoFsN1Hv';
 const now = Date.now();
 
 async function createOverageInvoiceWithSDK() {
